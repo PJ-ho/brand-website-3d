@@ -1,6 +1,5 @@
 import '@testing-library/jest-dom'
 import { render, screen } from '@testing-library/react'
-import { describe, it, expect } from '@jest/globals'
 
 // Test that the project setup is correct
 describe('Project Setup', () => {
