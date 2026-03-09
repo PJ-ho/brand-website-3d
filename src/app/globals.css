@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors - Light Theme */
+  --background: #ffffff;
+  --foreground: #0f172a;
+  
+  /* Primary Brand Colors */
+  --primary: #6366f1;
+  --primary-foreground: #ffffff;
+  --primary-hover: #4f46e5;
+  
+  /* Secondary Brand Colors */
+  --secondary: #8b5cf6;
+  --secondary-foreground: #ffffff;
+  
+  /* Accent Colors */
+  --accent: #06b6d4;
+  --accent-foreground: #ffffff;
+  
+  /* Muted Colors */
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  
+  /* Card & Border */
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --border: #e2e8f0;
+  
+  /* Ring focus color */
+  --ring: #6366f1;
+}
+
+@theme inline {
+  /* Background & Foreground */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  /* Brand Primary */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  
+  /* Brand Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  /* Muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  /* Card */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  /* Border & Ring */
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  
+  /* Fonts */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Brand Colors - Dark Theme */
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    
+    /* Primary Brand Colors */
+    --primary: #818cf8;
+    --primary-foreground: #0f172a;
+    --primary-hover: #6366f1;
+    
+    /* Secondary Brand Colors */
+    --secondary: #a78bfa;
+    --secondary-foreground: #0f172a;
+    
+    /* Accent Colors */
+    --accent: #22d3ee;
+    --accent-foreground: #0f172a;
+    
+    /* Muted Colors */
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    
+    /* Card & Border */
+    --card: #1e293b;
+    --card-foreground: #f8fafc;
+    --border: #334155;
+    
+    /* Ring focus color */
+    --ring: #818cf8;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
