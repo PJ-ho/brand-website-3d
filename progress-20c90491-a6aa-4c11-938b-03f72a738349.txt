@@ -14,6 +14,35 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **Theme:** Dark mode support via `prefers-color-scheme: dark`
 - **Vitest Config:** `vitest.config.ts` with jsdom environment and globals enabled
 - **TypeScript:** Vitest globals added to `types` in `tsconfig.json`
+- **Layout Pattern:** Reusable Layout component with header (sticky, backdrop-blur), main (flex-1), footer (border-t)
+- **Navigation Pattern:** Responsive navigation with desktop links (hidden on mobile) and mobile menu (absolute positioned, toggles via state)
+- **Component Testing:** Mock Next.js Link component in tests with `vi.mock("next/link", () => ({ default: ... }))`
+- **Typecheck:** Use `npx tsc --noEmit` (no npm script defined yet)
+
+## 2026-03-09 17:10 - US-003: Create base layout component with responsive navigation
+- Created reusable Layout component with header, main, footer structure
+- Implemented responsive Navigation component with desktop and mobile views
+- Desktop navigation: hidden on mobile (`hidden md:flex`), visible on md and up
+- Mobile navigation: hamburger menu button, absolute positioned menu, toggles visibility
+- Added navigation links: Home, Products, About, Contact (in both desktop and mobile)
+- Footer includes copyright and secondary links (About, Contact)
+- Used Tailwind responsive classes (sm, md, lg breakpoints)
+- Header is sticky with backdrop blur effect
+- Dark mode support via Tailwind dark: classes
+- All tests passing (15 tests for Layout component)
+- Total tests: 33 (setup: 12, SampleButton: 6, Layout: 15)
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/components/Layout.tsx` - Main layout component with header/main/footer
+  - `src/components/Navigation.tsx` - Responsive navigation with mobile menu
+  - `__tests__/Layout.test.tsx` - Comprehensive tests for Layout (15 test cases)
+- **Learnings:**
+  - When testing components with multiple identical links (nav + footer), use `getAllByRole` and check array length or specific elements
+  - Mobile menu toggle state testing: click menu button twice to test open/close cycle
+  - Use `document.querySelector` with specific Tailwind classes to verify conditional rendering
+  - Layout uses `"use client"` directive for Navigation component (state management)
+  - Footer links use regular `<a>` tags, nav links use Next.js Link component
 
 ## 2026-03-09 15:45 - US-002: Set up testing infrastructure with Vitest and Testing Library
 - Migrated from Jest to Vitest for better performance and DX

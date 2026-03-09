@@ -1,7 +1,8 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Layout from "@/components/Layout";
+import { ThemeProvider } from "@/contexts/ThemeContext";
 
 // Mock Next.js Link component
 vi.mock("next/link", () => {
@@ -12,13 +13,32 @@ vi.mock("next/link", () => {
   };
 });
 
+// Mock localStorage
+const localStorageMock = {
+  getItem: vi.fn(),
+  setItem: vi.fn(),
+  removeItem: vi.fn(),
+  clear: vi.fn(),
+};
+
+beforeEach(() => {
+  Object.defineProperty(window, "localStorage", {
+    value: localStorageMock,
+    writable: true,
+  });
+  localStorageMock.getItem.mockReturnValue("light");
+  localStorageMock.setItem.mockReset();
+});
+
 describe("Layout Component", () => {
   describe("Structure", () => {
     it("renders header with logo", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       expect(screen.getByText("Brand")).toBeInTheDocument();
@@ -26,9 +46,11 @@ describe("Layout Component", () => {
 
     it("renders main content area", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       expect(screen.getByText("Test Content")).toBeInTheDocument();
@@ -36,9 +58,11 @@ describe("Layout Component", () => {
 
     it("renders footer with copyright", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const currentYear = new Date().getFullYear().toString();
@@ -49,9 +73,11 @@ describe("Layout Component", () => {
 
     it("renders footer links", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const footerAboutLinks = screen.getAllByRole("link", { name: "About" });
@@ -70,9 +96,11 @@ describe("Layout Component", () => {
   describe("Navigation Links", () => {
     it("renders all navigation links", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       // Check that all navigation links exist (may appear in both nav and footer)
@@ -84,9 +112,11 @@ describe("Layout Component", () => {
 
     it("navigation links have correct hrefs", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       // Check that at least one link for each path exists with correct href
@@ -105,9 +135,11 @@ describe("Layout Component", () => {
   describe("Mobile Menu", () => {
     it("renders hamburger menu button on mobile", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const menuButton = screen.getByRole("button", { name: /toggle menu/i });
@@ -116,9 +148,11 @@ describe("Layout Component", () => {
 
     it("mobile menu is hidden by default", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       // Navigation links in desktop view should be present
@@ -129,9 +163,11 @@ describe("Layout Component", () => {
     it("mobile menu toggles visibility when hamburger button is clicked", async () => {
       const user = userEvent.setup();
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const menuButton = screen.getByRole("button", { name: /toggle menu/i });
@@ -147,9 +183,11 @@ describe("Layout Component", () => {
     it("mobile menu closes when navigation link is clicked", async () => {
       const user = userEvent.setup();
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const menuButton = screen.getByRole("button", { name: /toggle menu/i });
@@ -173,9 +211,11 @@ describe("Layout Component", () => {
   describe("Responsive Design", () => {
     it("applies responsive classes for sm breakpoint", () => {
       const { container } = render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       // Check for sm: breakpoint classes in the layout
@@ -185,9 +225,11 @@ describe("Layout Component", () => {
 
     it("applies responsive classes for md breakpoint", () => {
       const { container } = render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       // Check for md: breakpoint classes (mobile menu hidden on md and up)
@@ -197,9 +239,11 @@ describe("Layout Component", () => {
 
     it("applies responsive classes for lg breakpoint", () => {
       const { container } = render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       // Layout should have container classes that work at all breakpoints
@@ -211,9 +255,11 @@ describe("Layout Component", () => {
   describe("Accessibility", () => {
     it("has accessible menu button", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const menuButton = screen.getByRole("button", { name: /toggle menu/i });
@@ -222,9 +268,11 @@ describe("Layout Component", () => {
 
     it("logo link points to home", () => {
       render(
-        <Layout>
-          <div>Test Content</div>
-        </Layout>
+        <ThemeProvider>
+          <Layout>
+            <div>Test Content</div>
+          </Layout>
+        </ThemeProvider>
       );
 
       const logoLink = screen.getByRole("link", { name: "Brand" });
