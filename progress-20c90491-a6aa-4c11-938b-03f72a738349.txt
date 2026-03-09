@@ -11,13 +11,46 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **Build:** `npm run build` (Next.js with Turbopack)
 - **Dev:** `npm run dev` (starts on http://localhost:3000)
 - **Styling:** Tailwind CSS 4 with CSS variables for brand colors in `globals.css`
-- **Theme:** Dark mode support via `prefers-color-scheme: dark`
+- **Theme:** Dark mode via `.dark` class on `<html>` element, managed by ThemeProvider context
 - **Vitest Config:** `vitest.config.ts` with jsdom environment and globals enabled
 - **TypeScript:** Vitest globals added to `types` in `tsconfig.json`
 - **Layout Pattern:** Reusable Layout component with header (sticky, backdrop-blur), main (flex-1), footer (border-t)
 - **Navigation Pattern:** Responsive navigation with desktop links (hidden on mobile) and mobile menu (absolute positioned, toggles via state)
 - **Component Testing:** Mock Next.js Link component in tests with `vi.mock("next/link", () => ({ default: ... }))`
 - **Typecheck:** Use `npx tsc --noEmit` (no npm script defined yet)
+- **Context Pattern:** React contexts in `src/contexts/` directory with "use client" directive
+- **Theme Storage:** localStorage key `brand-website-theme` for persistence
+- **Test Setup:** matchMedia mock required in vitest.setup.ts for components using media queries
+
+## 2026-03-09 17:32 - US-004: Implement dark/light theme toggle with CSS variables
+- Created ThemeProvider context using React context API with "use client" directive
+- Implemented theme toggle with localStorage persistence (key: `brand-website-theme`)
+- Created ThemeToggle component with sun/moon SVG icons
+- Theme applies `.dark` class to `document.documentElement` for CSS variable switching
+- Added ThemeToggle to Navigation component (both desktop and mobile views)
+- Updated root layout to wrap app in ThemeProvider with `suppressHydrationWarning` on `<html>`
+- Updated globals.css with simplified dark theme CSS variables under `.dark` selector
+- Wrote 16 new tests (10 for ThemeContext, 6 for ThemeToggle)
+- Updated Layout tests to wrap components in ThemeProvider
+- Added matchMedia mock to vitest.setup.ts for testing
+- All 49 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/contexts/ThemeContext.tsx` - Theme context with state management and localStorage
+  - `src/components/ThemeToggle.tsx` - Toggle button with sun/moon icons
+  - `src/app/layout.tsx` - Added ThemeProvider wrapper and suppressHydrationWarning
+  - `src/app/globals.css` - Dark theme CSS variables under `.dark` class
+  - `src/components/Navigation.tsx` - Added ThemeToggle to desktop and mobile nav
+  - `__tests__/ThemeContext.test.tsx` - 10 tests for context functionality
+  - `__tests__/ThemeToggle.test.tsx` - 6 tests for toggle component
+  - `__tests__/Layout.test.tsx` - Updated to wrap in ThemeProvider
+  - `vitest.setup.ts` - Added matchMedia mock
+- **Learnings:**
+  - Components using context must be tested with provider wrapper
+  - `suppressHydrationWarning` on `<html>` needed when client manipulates DOM classes
+  - CSS variable theming via `.dark` class is cleaner than media query combinations
+  - matchMedia needs to be mocked in tests even if not directly used by tested component
 
 ## 2026-03-09 17:10 - US-003: Create base layout component with responsive navigation
 - Created reusable Layout component with header, main, footer structure

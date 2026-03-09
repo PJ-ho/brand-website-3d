@@ -96,7 +96,7 @@ describe('Brand Theme Configuration', () => {
     expect(cssContent).toContain('--secondary')
     // Check for accent color
     expect(cssContent).toContain('--accent')
-    // Check for dark theme support
-    expect(cssContent).toContain('prefers-color-scheme: dark')
+    // Check for dark theme support (using .dark class)
+    expect(cssContent).toContain('.dark')
   })
 })
