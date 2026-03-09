@@ -1,0 +1,65 @@
+# Progress Log
+Run: 20c90491-a6aa-4c11-938b-03f72a738349
+Task: 打造一个高级动态效果的品牌官网
+Started: 2026-03-09 10:42 (Asia/Shanghai)
+
+## Codebase Patterns
+- **Stack:** Next.js 16.1.6 (App Router), React 19, TypeScript, Tailwind CSS 4
+- **Structure:** `src/` directory with App Router (`src/app/`)
+- **Path Alias:** `@/*` resolves to `./src/*`
+- **Tests:** Vitest + React Testing Library, run with `npm test`
+- **Build:** `npm run build` (Next.js with Turbopack)
+- **Dev:** `npm run dev` (starts on http://localhost:3000)
+- **Styling:** Tailwind CSS 4 with CSS variables for brand colors in `globals.css`
+- **Theme:** Dark mode support via `prefers-color-scheme: dark`
+- **Vitest Config:** `vitest.config.ts` with jsdom environment and globals enabled
+- **TypeScript:** Vitest globals added to `types` in `tsconfig.json`
+
+## 2026-03-09 15:45 - US-002: Set up testing infrastructure with Vitest and Testing Library
+- Migrated from Jest to Vitest for better performance and DX
+- Installed Vitest, @vitejs/plugin-react, jsdom, @vitest/coverage-v8
+- Installed @testing-library/user-event for better interaction testing
+- Created `vitest.config.ts` with jsdom environment and globals enabled
+- Created `vitest.setup.ts` with @testing-library/jest-dom
+- Updated `tsconfig.json` to include Vitest globals types
+- Removed Jest configuration and dependencies
+- Updated package.json test scripts to use Vitest
+- Created sample component `SampleButton` with comprehensive tests (6 test cases)
+- All tests passing (18 tests total)
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `vitest.config.ts` - Vitest configuration with jsdom and globals
+  - `vitest.setup.ts` - Vitest setup with @testing-library/jest-dom
+  - `tsconfig.json` - Added `types: ["vitest/globals"]`
+  - `package.json` - Updated test scripts, installed Vitest packages, removed Jest
+  - `__tests__/setup.test.tsx` - Updated to use Vitest globals
+  - `__tests__/SampleButton.test.tsx` - New sample component test
+  - `src/components/SampleButton.tsx` - New sample component
+  - Deleted: `jest.config.ts`, `jest.setup.ts`
+- **Learnings:**
+  - Vitest provides globals (describe, it, expect, vi) but TypeScript needs `types: ["vitest/globals"]` in tsconfig
+  - Vitest is faster than Jest and has better DX with watch mode
+  - @testing-library/user-event is better than fireEvent for user interactions
+  - Vitest config uses Vite plugins (e.g., @vitejs/plugin-react)
+
+## 2026-03-09 10:45 - US-001: Initialize Next.js 15 project with TypeScript and Tailwind CSS
+- Scaffolded Next.js 15 project with TypeScript and Tailwind CSS
+- Configured App Router structure with `src/` directory
+- Set up path alias `@/*` resolving to `src/*`
+- Added custom brand theme colors (primary: #6366f1, secondary: #8b5cf6, accent: #06b6d4)
+- Configured dark theme support with `prefers-color-scheme: dark`
+- Set up Jest and React Testing Library for testing
+- Created 12 tests for project setup verification (all passing)
+- **Files changed:**
+  - `src/app/globals.css` - Custom brand theme colors
+  - `jest.config.ts` - Jest configuration for Next.js
+  - `jest.setup.ts` - Jest setup with @testing-library/jest-dom
+  - `__tests__/setup.test.tsx` - Project setup tests
+  - `package.json` - Added test scripts
+- **Learnings:**
+  - Next.js 16.1.6 installed (latest at time of creation)
+  - Tailwind CSS 4 uses new `@theme inline` syntax for CSS variables
+  - Jest config needs `next/jest.js` to work with Next.js properly
+
+---
