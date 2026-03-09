@@ -9,3 +9,15 @@ export type {
   UseAnimation3DResult,
   UseAnimation3DOptions,
 } from "./useAnimation3D";
+
+export { useScrollAnimation } from "./useScrollAnimation";
+export type {
+  ScrollAnimationConfig,
+  ScrollAnimationInstance,
+  UseScrollAnimationResult,
+} from "./useScrollAnimation";
+export {
+  createFadeInConfig,
+  createParallaxConfig,
+  createPinConfig,
+} from "./useScrollAnimation";
