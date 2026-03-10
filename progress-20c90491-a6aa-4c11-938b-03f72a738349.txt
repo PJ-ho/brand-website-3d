@@ -16,6 +16,7 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Run tests: `npm test -- --run <filename>`
   - All tests use mocks for Framer Motion and GSAP
   - Tests verify component structure, props, and behavior
+  - Mock Framer Motion with spread operator to preserve props: `{...props}`
 
 - **Animations**:
   - Framer Motion for micro-interactions (variants in `src/lib/animations.ts`)
@@ -39,6 +40,100 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Layout wrapper → main element → page content
   - Pages use "use client" directive when using client-side features
   - Responsive grid layouts: grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4
+
+- **Form Pattern**:
+  - Controlled components with useState for form data
+  - Real-time validation with error state management
+  - Clear errors when user starts typing in field
+  - Use motion.button for Framer Motion animations on buttons
+  - Form validation on submit, not on blur
+  - Use `fireEvent.submit(form)` in tests to trigger form validation
+  - AnimatePresence for showing/hiding success/error messages
+
+---
+
+## 2026-03-10 16:25 - US-015: Build Contact page with form
+
+### What was implemented
+- Created ContactForm component with comprehensive form functionality
+- Implemented form validation for name, email, and message fields
+- Added loading state during form submission
+- Created success and error message displays
+- Built Contact page with contact information cards
+- Added contact details: email, phone, location
+- Responsive design with proper grid layouts
+
+### Files changed
+- `src/components/ContactForm.tsx` - Contact form component (443 lines)
+- `src/app/contact/page.tsx` - Contact page (133 lines)
+- `__tests__/ContactPage.test.tsx` - Comprehensive tests (71 tests)
+
+### Key Features
+1. **ContactForm Component**:
+   - Controlled form with useState for formData, errors, and status
+   - Field validation: name (min 2 chars), email (format validation), message (min 10 chars)
+   - Real-time error clearing when user types
+   - Loading state with spinner animation
+   - Success message with "Send Another" button
+   - Error message with retry option
+   - Form reset functionality
+   - Accessibility: aria-invalid, aria-describedby, role="alert", role="status"
+   - Uses Framer Motion for animations (fadeInBottom, staggerContainer)
+   - motion.button for submit button with whileHover/whileTap
+
+2. **Form Validation**:
+   - validateEmail function using regex: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+   - validateForm function returns FormErrors object
+   - Errors cleared on field change
+   - Validation triggered on form submit, not on blur
+   - Visual feedback: red border on invalid fields
+
+3. **Contact Page Structure**:
+   - Page header with title and description
+   - 3 contact information cards (Email, Phone, Location)
+   - Contact cards in responsive grid (1 col mobile, 3 cols tablet+)
+   - Each card has icon, title, and contact detail
+   - Form container with white/gray-900 background
+   - Additional info text at bottom
+
+4. **Contact Information Cards**:
+   - Email card: primary color icon, hello@brand.com
+   - Phone card: secondary color icon, +1 (555) 123-4567
+   - Location card: accent color icon, San Francisco, CA
+   - Responsive grid layout with proper spacing
+
+5. **Testing**:
+   - 71 comprehensive tests covering:
+     - Form rendering (fields, placeholders, required indicators)
+     - Form validation (empty fields, invalid email, short inputs)
+     - Form submission (success, error, loading states)
+     - Loading state (spinner, disabled inputs)
+     - Accessibility (aria attributes, roles)
+     - Input handling (value updates, email validation)
+     - Styling (dark mode, focus states, responsive layout)
+     - Contact page rendering (layout, cards, form integration)
+     - Contact cards (icons, colors, grid layout)
+     - Form integration with page
+
+### Acceptance Criteria Met
+✅ Contact page renders form with name, email, message fields
+✅ Form validates required fields and email format
+✅ Submit button shows loading state during submission
+✅ Success/error messages display after submission
+✅ Form is responsive at all breakpoints
+✅ Tests for Contact page pass (71/71)
+✅ Typecheck passes (verified via `npm run build`)
+
+### Learnings
+- Use `fireEvent.submit(form)` in tests to properly trigger form validation
+- Mock Framer Motion with spread operator to preserve role and other props
+- motion.button required for whileHover/whileTap props, regular button doesn't support them
+- Form validation on submit provides better UX than blur validation
+- Clear errors when user types to provide immediate feedback
+- Use closest() with class selector in tests: `.closest('.bg-green-50')`
+- Use closest() with attribute selector for roles: `.closest('[role="alert"]')`
+- AnimatePresence with mode="wait" for smooth message transitions
+- Form reset should clear all state: formData, errors, status
 
 ---
 
