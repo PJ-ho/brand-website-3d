@@ -21,3 +21,5 @@ export {
   createParallaxConfig,
   createPinConfig,
 } from "./useScrollAnimation";
+
+export { useSmoothScroll, useScrollToTopOnRouteChange } from "./useSmoothScroll";

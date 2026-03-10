@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Layout from "@/components/Layout";
+import PageTransition from "@/components/PageTransition";
 import { ProductCard, Product } from "@/components/ProductCard";
 import { staggerContainer, fadeInBottomVariants } from "@/lib/animations";
 
@@ -87,8 +87,8 @@ export default function ProductsPage() {
   };
 
   return (
-    <Layout>
-      <main className="min-h-screen bg-gray-50 dark:bg-black py-16">
+    <PageTransition>
+      <main className="min-h-screen bg-gray-50 dark:bg-black py-16 -mx-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Page Header */}
           <motion.div
@@ -141,6 +141,6 @@ export default function ProductsPage() {
           )}
         </div>
       </main>
-    </Layout>
+    </PageTransition>
   );
 }

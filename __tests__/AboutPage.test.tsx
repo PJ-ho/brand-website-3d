@@ -7,10 +7,10 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen } from "@testing-library/react";
 import AboutPage from "@/app/about/page";
 
-// Mock Layout component
-vi.mock("@/components/Layout", () => ({
+// Mock PageTransition component
+vi.mock("@/components/PageTransition", () => ({
   default: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="layout">{children}</div>
+    <div data-testid="page-transition">{children}</div>
   ),
 }));
 
@@ -48,13 +48,13 @@ describe("AboutPage", () => {
   describe("Rendering", () => {
     it("renders without crashing", () => {
       render(<AboutPage />);
-      expect(screen.getByTestId("layout")).toBeInTheDocument();
+      expect(screen.getByTestId("page-transition")).toBeInTheDocument();
     });
 
-    it("renders with Layout wrapper", () => {
+    it("renders with PageTransition wrapper", () => {
       render(<AboutPage />);
-      const layout = screen.getByTestId("layout");
-      expect(layout).toBeInTheDocument();
+      const pageTransition = screen.getByTestId("page-transition");
+      expect(pageTransition).toBeInTheDocument();
     });
 
     it("renders ScrollNarrative component", () => {
@@ -212,10 +212,10 @@ describe("AboutPage", () => {
   });
 
   describe("Component Integration", () => {
-    it("integrates with Layout component", () => {
+    it("integrates with PageTransition component", () => {
       render(<AboutPage />);
-      const layout = screen.getByTestId("layout");
-      const main = layout.querySelector("main");
+      const pageTransition = screen.getByTestId("page-transition");
+      const main = pageTransition.querySelector("main");
       expect(main).toBeInTheDocument();
     });
 
@@ -265,22 +265,22 @@ describe("AboutPage", () => {
   });
 
   describe("Page Structure", () => {
-    it("has proper page structure: Layout > main > ScrollNarrative", () => {
+    it("has proper page structure: PageTransition > main > ScrollNarrative", () => {
       render(<AboutPage />);
       
-      const layout = screen.getByTestId("layout");
-      const main = layout.querySelector("main");
+      const pageTransition = screen.getByTestId("page-transition");
+      const main = pageTransition.querySelector("main");
       const scrollNarrative = main?.querySelector('[data-testid="scroll-narrative"]');
       
-      expect(layout).toBeInTheDocument();
+      expect(pageTransition).toBeInTheDocument();
       expect(main).toBeInTheDocument();
       expect(scrollNarrative).toBeInTheDocument();
     });
 
-    it("main element is direct child of Layout", () => {
+    it("main element is direct child of PageTransition", () => {
       render(<AboutPage />);
-      const layout = screen.getByTestId("layout");
-      const main = layout.querySelector(":scope > main");
+      const pageTransition = screen.getByTestId("page-transition");
+      const main = pageTransition.querySelector(":scope > main");
       expect(main).toBeInTheDocument();
     });
 

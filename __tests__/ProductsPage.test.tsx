@@ -23,10 +23,10 @@ vi.mock("framer-motion", () => ({
   },
 }));
 
-// Mock Layout component
-vi.mock("@/components/Layout", () => ({
+// Mock PageTransition component
+vi.mock("@/components/PageTransition", () => ({
   default: ({ children }: { children: React.ReactNode }) => (
-    <div data-testid="layout">{children}</div>
+    <div data-testid="page-transition">{children}</div>
   ),
 }));
 
@@ -40,10 +40,10 @@ vi.mock("@/components/ProductCard", () => ({
 }));
 
 describe("ProductsPage", () => {
-  it("renders page with layout", () => {
+  it("renders page with PageTransition", () => {
     render(<ProductsPage />);
 
-    expect(screen.getByTestId("layout")).toBeInTheDocument();
+    expect(screen.getByTestId("page-transition")).toBeInTheDocument();
   });
 
   it("renders page header with title", () => {

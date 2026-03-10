@@ -37,9 +37,9 @@ vi.mock("framer-motion", () => ({
   AnimatePresence: ({ children }: any) => <>{children}</>,
 }));
 
-// Mock Layout component
-vi.mock("@/components/Layout", () => ({
-  default: ({ children }: any) => <div data-testid="layout">{children}</div>,
+// Mock PageTransition component
+vi.mock("@/components/PageTransition", () => ({
+  default: ({ children }: any) => <div data-testid="page-transition">{children}</div>,
 }));
 
 describe("ContactForm", () => {
@@ -642,10 +642,10 @@ describe("ContactPage", () => {
   });
 
   describe("Rendering", () => {
-    it("renders Layout component", () => {
+    it("renders PageTransition component", () => {
       render(<ContactPage />);
 
-      expect(screen.getByTestId("layout")).toBeInTheDocument();
+      expect(screen.getByTestId("page-transition")).toBeInTheDocument();
     });
 
     it("renders page title", () => {

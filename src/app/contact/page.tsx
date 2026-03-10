@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Layout from "@/components/Layout";
+import PageTransition from "@/components/PageTransition";
 import { ContactForm, ContactFormData } from "@/components/ContactForm";
 import { staggerContainer, fadeInBottomVariants } from "@/lib/animations";
 
@@ -24,8 +24,8 @@ async function handleFormSubmit(data: ContactFormData): Promise<void> {
  */
 export default function ContactPage() {
   return (
-    <Layout>
-      <main className="min-h-screen bg-gray-50 dark:bg-black py-16">
+    <PageTransition>
+      <main className="min-h-screen bg-gray-50 dark:bg-black py-16 -mx-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             variants={staggerContainer}
@@ -141,6 +141,6 @@ export default function ContactPage() {
           </motion.div>
         </div>
       </main>
-    </Layout>
+    </PageTransition>
   );
 }

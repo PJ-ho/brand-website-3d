@@ -50,6 +50,96 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Use `fireEvent.submit(form)` in tests to trigger form validation
   - AnimatePresence for showing/hiding success/error messages
 
+- **Micro-interaction Pattern**:
+  - Button: whileHover scale 1.05, whileTap scale 0.95, transition-colors for color changes
+  - Link: whileHover scale 1.02, animated underline with motion.span (scaleX 0→1)
+  - Focus states: focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+  - Spring transitions for smooth animations (stiffness: 400, damping: 17)
+  - Disable animations when disabled/loading (conditional whileHover/whileTap)
+
+---
+
+## 2026-03-10 17:20 - US-016: Add global micro-interactions to buttons and links
+
+### What was implemented
+- Created Button component with comprehensive micro-interactions
+- Created Link component with animated underline effect
+- Implemented hover, active, and focus states for accessibility
+- Added spring-based animations for smooth interactions
+- Support for multiple variants (primary, secondary, outline, ghost)
+- Support for multiple sizes (sm, md, lg)
+- Loading and disabled states with proper animation handling
+- External link detection and icon display
+
+### Files changed
+- `src/components/Button.tsx` - Button component with micro-interactions (111 lines)
+- `src/components/Link.tsx` - Link component with animated underline (108 lines)
+- `__tests__/Button.test.tsx` - Comprehensive tests (36 tests)
+- `__tests__/Link.test.tsx` - Comprehensive tests (36 tests)
+
+### Key Features
+1. **Button Component**:
+   - whileHover: { scale: 1.05 } - hover scale animation
+   - whileTap: { scale: 0.95 } - active/pressed state
+   - transition-colors duration-200 - smooth color transitions
+   - hover:bg-primary/90, active:bg-primary/80 - hover/active colors
+   - Spring transition (stiffness: 400, damping: 17) for smooth animations
+   - Conditional animations (disabled when isLoading or disabled)
+   - Variants: primary (default), secondary, outline, ghost
+   - Sizes: sm, md (default), lg
+   - Loading state with animated spinner
+   - Icon support (leftIcon, rightIcon)
+   - Focus states: focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+   - Dark mode support with dark: classes
+
+2. **Link Component**:
+   - whileHover: { scale: 1.02 } - subtle hover scale
+   - Animated underline using motion.span with scaleX animation
+   - Underline: initial scaleX: 0, whileHover scaleX: 1, originX: 0
+   - underlineAnimation prop (default: true) - can disable underline
+   - External link detection (http, https, mailto)
+   - External link icon for external links
+   - Variants: default (primary color), muted, unstyled
+   - Focus states: focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
+   - target="_blank" and rel="noopener noreferrer" for external links
+   - Dark mode support with dark: classes
+
+3. **Accessibility**:
+   - Focus visible styles on both components
+   - aria-hidden on decorative elements (underline, external icon)
+   - Proper disabled states
+   - Keyboard accessible
+   - Screen reader friendly
+
+4. **Testing**:
+   - 72 comprehensive tests (36 for Button, 36 for Link)
+   - Button tests cover: rendering, variants, sizes, icons, loading, disabled, interactions, accessibility, dark mode, edge cases
+   - Link tests cover: rendering, variants, underline animation, external links, accessibility, dark mode, edge cases
+   - All tests mock Framer Motion appropriately
+   - Tests verify motion props are passed correctly
+   - Tests verify focus states and accessibility attributes
+
+### Acceptance Criteria Met
+✅ Button component has hover scale and color transition
+✅ Button has active pressed state
+✅ Link components have animated underline on hover
+✅ All interactive elements have visible focus states
+✅ Tests for micro-interactions pass (72/72)
+✅ Typecheck passes (verified via `npm run build`)
+
+### Learnings
+- Mock Framer Motion components as regular DOM elements in tests
+- Strip motion props (whileHover, whileTap) from mock to avoid React warnings
+- Use spread operator in mock to preserve other props: `{...props}`
+- Conditional whileHover/whileTap based on disabled/loading state
+- Spring transitions (stiffness: 400, damping: 17) feel more natural than duration-based
+- motion.span for animated underline with scaleX and originX: 0 (left origin)
+- External link detection: href.startsWith("http") or href.startsWith("mailto:")
+- Focus states use focus-visible: for keyboard-only focus indication
+- Dark mode focus ring offset: dark:focus-visible:ring-offset-zinc-900
+- forwardRef pattern for ref forwarding in both components
+- TypeScript Omit and Pick for extending HTML element props
+
 ---
 
 ## 2026-03-10 16:25 - US-015: Build Contact page with form

@@ -1,7 +1,7 @@
 "use client";
 
+import PageTransition from "@/components/PageTransition";
 import { ScrollNarrative, NarrativeSection } from "@/components/ScrollNarrative";
-import Layout from "@/components/Layout";
 
 /**
  * About page with scroll narrative sections
@@ -152,8 +152,8 @@ export default function AboutPage() {
   ];
 
   return (
-    <Layout>
-      <main className="min-h-screen bg-black">
+    <PageTransition>
+      <main className="min-h-screen bg-black -mx-4">
         <ScrollNarrative
           sections={sections}
           sectionHeight="100vh"
@@ -162,6 +162,6 @@ export default function AboutPage() {
           visibilityThreshold={0.5}
         />
       </main>
-    </Layout>
+    </PageTransition>
   );
 }
