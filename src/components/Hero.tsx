@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense } from "react";
+import { Suspense, useMemo } from "react";
 import { motion } from "framer-motion";
 import { ThreeCanvas } from "./ThreeCanvas";
 import { ParticleField } from "./HeroBackground";
@@ -10,19 +10,45 @@ import {
   staggerContainer,
   springTransition,
 } from "@/lib/animations";
+import { useDeviceDetection, getRecommendedPerformanceSettings } from "@/hooks/useDeviceDetection";
 
 /**
  * Hero section component with immersive 3D background
  * Features animated particles, headline, and CTA button
+ * 
+ * Automatically optimizes for mobile devices:
+ * - Reduces pixel ratio on mobile
+ * - Disables antialiasing on mobile and low-end devices
+ * - Reduces particle count for better performance
  */
 export function Hero() {
+  // Detect device capabilities
+  const deviceCapabilities = useDeviceDetection();
+  
+  // Get performance settings
+  const performanceSettings = useMemo(() => {
+    return getRecommendedPerformanceSettings(deviceCapabilities);
+  }, [deviceCapabilities]);
+  
   return (
     <section className="relative h-screen w-full overflow-hidden">
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
-        <ThreeCanvas className="h-full w-full">
+        <ThreeCanvas 
+          className="h-full w-full"
+          dpr={[1, performanceSettings.pixelRatio]}
+          gl={{ 
+            antialias: performanceSettings.enableAntialias,
+            alpha: true 
+          }}
+        >
           <Suspense fallback={null}>
-            <ParticleField count={5000} size={0.015} color="#6366f1" />
+            <ParticleField 
+              count={5000} 
+              size={0.015} 
+              color="#6366f1"
+              autoOptimize // Enable auto-optimization
+            />
           </Suspense>
         </ThreeCanvas>
       </div>
