@@ -29,8 +29,79 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **Performance Monitoring:** Adaptive quality based on FPS with three quality levels (low/medium/high)
 - **GSAP ScrollTrigger:** GSAP with ScrollTrigger plugin for scroll-based animations
 - **Scroll Animation Pattern:** useScrollAnimation hook with SSR safety, cleanup on unmount, and utility config creators
+- **Framer Motion Setup:** Animation variants in `src/lib/animations.ts`, "use client" directive for animated components
+- **Animation Variants Pattern:** Reusable variants (fade, slide, scale) with utility creators for custom animations
+- **Framer Motion Testing:** Mock framer-motion with vi.mock(), motion components render as regular DOM elements
+- **Hero Pattern:** Full-viewport sections with 3D background, gradient overlays, and staggered content animations
+- **Particle System:** Float32Array for particle positions with useMemo, useFrame for rotation animation
+- **3D Performance:** Additive blending for particle effects, frustumCulled=false for particle systems
 
 ---
+
+## 2026-03-10 10:02 - US-009: Build Hero section with 3D background
+- Created Hero component with full-viewport height and immersive 3D background
+- Implemented ParticleField component with 5000 animated particles using Three.js
+- Particle positions generated in sphere using Float32Array for performance
+- Particles use additive blending for visual effect without performance impact
+- Added gradient overlay for better text readability over 3D background
+- Implemented headline with gradient text effect (from-primary to-secondary)
+- Added entrance animations using Framer Motion (fadeInBottom, scaleUp, staggerContainer)
+- CTA button has hover micro-interaction (whileHover scale 1.05, whileTap scale 0.95)
+- Added scroll indicator with continuous bounce animation
+- Fully responsive design with Tailwind breakpoints (sm, md, lg)
+- Updated homepage to use Hero component as main content
+- Wrote 35 comprehensive tests for Hero and ParticleField components
+- Tests cover: rendering, viewport height, 3D canvas, animations, interactions, responsiveness, accessibility
+- All 190 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/components/Hero.tsx` - Main Hero section component
+  - `src/components/HeroBackground.tsx` - ParticleField 3D background component
+  - `src/app/page.tsx` - Updated homepage to use Hero component
+  - `__tests__/Hero.test.tsx` - 35 tests for Hero and ParticleField
+- **Learnings:**
+  - Particle systems should use Float32Array for position data to optimize performance
+  - Additive blending (THREE.AdditiveBlending) creates glowing particle effects
+  - frustumCulled={false} needed for particle systems to prevent disappearing at edges
+  - Gradient overlays (bg-gradient-to-b) improve text readability over 3D backgrounds
+  - Framer Motion staggerContainer enables sequential entrance animations for child elements
+  - useFrame delta parameter provides frame-independent animation timing
+  - Mock @react-three/drei components (Points, PointMaterial) as simple divs in tests
+  - Three.js AdditiveBlending constant can be mocked as string in tests
+
+## 2026-03-10 08:55 - US-008: Set up Framer Motion for micro-interactions
+- Installed framer-motion package
+- Created reusable animation variants in `src/lib/animations.ts`
+- Implemented fade variants (basic, top, bottom, left, right)
+- Implemented slide variants (top, bottom, left, right)
+- Implemented scale variants (basic, up, down, rotate+scale)
+- Created stagger container for staggered animations
+- Defined transition presets (default, spring, bounce)
+- Created utility functions: createFadeVariants(), createScaleVariants(), createSlideVariants()
+- Created example animated components: AnimatedBox, AnimatedList, AnimatedCounter
+- AnimatedBox demonstrates variant usage with whileHover and whileTap
+- AnimatedList shows staggered animations with AnimatePresence
+- AnimatedCounter demonstrates number animations with spring physics
+- All components use "use client" directive for SSR compatibility
+- Wrote 37 tests for Framer Motion setup (variant exports, utility functions, component rendering)
+- All 155 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `package.json` - Added framer-motion dependency
+  - `package-lock.json` - Updated with framer-motion
+  - `src/lib/animations.ts` - Animation variants and utility creators
+  - `src/components/AnimatedBox.tsx` - Example animated components
+  - `__tests__/animations.test.tsx` - 37 tests for Framer Motion setup
+- **Learnings:**
+  - Framer Motion's Variants type requires proper typing for dynamic property access
+  - Use type casting (`as const`) for ease arrays in transitions for TypeScript compatibility
+  - When mocking framer-motion in tests, mock motion components as regular DOM elements
+  - Dynamic variant creation requires explicit type handling (avoid dynamic keys, use conditional logic)
+  - AnimatePresence enables exit animations for components leaving the DOM
+  - Stagger animations use staggerChildren in parent container's transition
+  - All animated components need "use client" directive for Next.js App Router SSR compatibility
 
 ## 2026-03-09 21:37 - US-007: Set up GSAP scroll animation infrastructure
 - Installed gsap package
