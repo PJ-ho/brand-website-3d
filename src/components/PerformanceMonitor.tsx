@@ -3,6 +3,7 @@
 import { useRef, useEffect, useState, useCallback, createContext, useContext } from "react";
 import { useThree, useFrame } from "@react-three/fiber";
 import { ReactNode } from "react";
+import { useDeviceDetection, getRecommendedPerformanceSettings } from "@/hooks/useDeviceDetection";
 
 /**
  * Quality levels for adaptive rendering
@@ -95,6 +96,8 @@ export interface PerformanceMonitorProps {
   initialQuality?: QualityLevel;
   /** Enable adaptive quality (default: true) */
   adaptive?: boolean;
+  /** Auto-detect device capabilities and adjust initial quality (default: true) */
+  autoDetectDevice?: boolean;
   /** Number of frames to average for FPS calculation (default: 60) */
   sampleFrames?: number;
   /** Callback when quality level changes */
@@ -107,12 +110,18 @@ export interface PerformanceMonitorProps {
  * PerformanceMonitor component
  * Monitors FPS and adjusts quality settings adaptively
  * 
+ * Automatically detects device capabilities and adjusts initial quality:
+ * - Mobile devices: start at "low" quality
+ * - Low-end devices: start at "low" quality
+ * - Tablets: start at "medium" quality
+ * - Desktop: start at "high" quality
+ * 
  * @example
  * ```tsx
  * <ThreeCanvas>
  *   <PerformanceMonitor 
  *     targetFps={60} 
- *     initialQuality="medium"
+ *     autoDetectDevice
  *     onQualityChange={(level) => console.log('Quality:', level)}
  *   >
  *     <Scene />
@@ -128,11 +137,35 @@ export function PerformanceMonitor({
   targetFps = 60,
   initialQuality = "medium",
   adaptive = true,
+  autoDetectDevice = true,
   sampleFrames = 60,
   onQualityChange,
   onLowFps,
 }: PerformanceMonitorProps) {
-  const [quality, setQualityState] = useState<QualityLevel>(initialQuality);
+  const deviceCapabilities = useDeviceDetection();
+  
+  // Determine initial quality based on device capabilities
+  const getInitialQuality = useCallback((): QualityLevel => {
+    if (!autoDetectDevice) return initialQuality;
+    
+    const { deviceType, isLowEnd, performanceTier } = deviceCapabilities;
+    
+    // Low-end devices always start at low quality
+    if (isLowEnd) return "low";
+    
+    // Mobile devices start at low quality
+    if (deviceType === "mobile") return "low";
+    
+    // Tablets start at medium quality
+    if (deviceType === "tablet") return "medium";
+    
+    // Desktop devices based on performance tier
+    if (performanceTier === 3) return "high";
+    if (performanceTier === 2) return "medium";
+    return "low";
+  }, [autoDetectDevice, initialQuality, deviceCapabilities]);
+  
+  const [quality, setQualityState] = useState<QualityLevel>(() => getInitialQuality());
   const [fps, setFps] = useState(60);
   const [isAdaptive, setIsAdaptive] = useState(adaptive);
   
@@ -141,6 +174,17 @@ export function PerformanceMonitor({
   const fpsHistoryRef = useRef<number[]>([]);
   
   const { gl } = useThree();
+  
+  // Update quality when device capabilities change
+  useEffect(() => {
+    if (autoDetectDevice) {
+      const newQuality = getInitialQuality();
+      if (newQuality !== quality) {
+        setQualityState(newQuality);
+        onQualityChange?.(newQuality);
+      }
+    }
+  }, [autoDetectDevice, deviceCapabilities, getInitialQuality, quality, onQualityChange]);
 
   // Calculate average FPS
   const calculateAverageFps = useCallback(() => {

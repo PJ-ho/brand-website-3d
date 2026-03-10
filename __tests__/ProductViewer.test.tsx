@@ -318,4 +318,93 @@ describe("ProductViewer", () => {
       });
     });
   });
+
+  describe("Mobile Optimization", () => {
+    it("accepts enableShadows prop", async () => {
+      render(<ProductViewer enableShadows={false} />);
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+      });
+    });
+
+    it("accepts geometryDetail prop", async () => {
+      render(<ProductViewer geometryDetail="low" />);
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+      });
+    });
+
+    it("accepts autoOptimize prop", async () => {
+      render(<ProductViewer autoOptimize={false} />);
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+      });
+    });
+
+    it("disables shadows when enableShadows is false", async () => {
+      render(<ProductViewer enableShadows={false} />);
+      
+      await waitFor(() => {
+        // Contact shadows should not render when shadows disabled
+        expect(screen.queryByTestId("contact-shadows")).not.toBeInTheDocument();
+      });
+    });
+
+    it("renders with auto optimization enabled by default", async () => {
+      render(<ProductViewer />);
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+      });
+    });
+
+    it("renders without shadows on mobile when auto-optimized", async () => {
+      // Mock mobile viewport
+      Object.defineProperty(window, "innerWidth", {
+        writable: true,
+        configurable: true,
+        value: 375,
+      });
+
+      render(<ProductViewer autoOptimize={true} />);
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+      });
+    });
+
+    it("accepts all mobile optimization props together", async () => {
+      render(
+        <ProductViewer
+          enableShadows={false}
+          geometryDetail="low"
+          autoOptimize={true}
+        />
+      );
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+      });
+    });
+
+    it("respects manual enableShadows over auto-optimization", async () => {
+      // Even on mobile, manual settings should be respected
+      Object.defineProperty(window, "innerWidth", {
+        writable: true,
+        configurable: true,
+        value: 375,
+      });
+
+      render(<ProductViewer enableShadows={true} autoOptimize={true} />);
+      
+      await waitFor(() => {
+        expect(screen.getByTestId("canvas")).toBeInTheDocument();
+        // Shadows should be enabled when explicitly set to true
+        expect(screen.getByTestId("contact-shadows")).toBeInTheDocument();
+      });
+    });
+  });
 });

@@ -23,3 +23,6 @@ export {
 } from "./useScrollAnimation";
 
 export { useSmoothScroll, useScrollToTopOnRouteChange } from "./useSmoothScroll";
+
+export { useDeviceDetection, getRecommendedPerformanceSettings } from "./useDeviceDetection";
+export type { DeviceCapabilities, DeviceType } from "./useDeviceDetection";

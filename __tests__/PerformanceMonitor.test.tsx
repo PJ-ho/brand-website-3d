@@ -63,7 +63,7 @@ describe("PerformanceMonitor", () => {
   it("should initialize with default quality level", () => {
     render(
       <Canvas>
-        <PerformanceMonitor>
+        <PerformanceMonitor autoDetectDevice={false}>
           <TestChild />
         </PerformanceMonitor>
       </Canvas>
@@ -75,7 +75,7 @@ describe("PerformanceMonitor", () => {
   it("should initialize with custom quality level", () => {
     render(
       <Canvas>
-        <PerformanceMonitor initialQuality="high">
+        <PerformanceMonitor initialQuality="high" autoDetectDevice={false}>
           <TestChild />
         </PerformanceMonitor>
       </Canvas>
@@ -100,7 +100,7 @@ describe("PerformanceMonitor", () => {
   it("should provide settings for current quality level", () => {
     render(
       <Canvas>
-        <PerformanceMonitor initialQuality="low">
+        <PerformanceMonitor initialQuality="low" autoDetectDevice={false}>
           <TestChild />
         </PerformanceMonitor>
       </Canvas>
@@ -140,6 +140,7 @@ describe("PerformanceMonitor", () => {
       <Canvas>
         <PerformanceMonitor
           initialQuality="medium"
+          autoDetectDevice={false}
           onQualityChange={onQualityChange}
         >
           <TestChild />
@@ -181,7 +182,7 @@ describe("PerformanceMonitor", () => {
 
     render(
       <Canvas>
-        <PerformanceMonitor initialQuality="low">
+        <PerformanceMonitor initialQuality="low" autoDetectDevice={false}>
           <QualityControl />
         </PerformanceMonitor>
       </Canvas>
