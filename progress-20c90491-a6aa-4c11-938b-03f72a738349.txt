@@ -43,8 +43,53 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **OrbitControls Pattern:** Auto-rotation, zoom/pan controls with min/max distance and angle constraints
 - **Error Boundary:** react-error-boundary package for catching 3D rendering errors
 - **Loading States:** Dual-ring spinner animation with brand colors (primary/secondary)
+- **Product Grid:** Responsive grid (1 col mobile, 2 col tablet, 3 col desktop) with Framer Motion animations
+- **Product Card:** Hover effects (y lift, shadow), mini 3D preview, category badges, price display
+- **Page Structure:** Layout wrapper → main → content container → header + grid pattern
 
 ---
+
+## 2026-03-10 13:10 - US-012: Build Products page with 3D showcase grid
+- Created ProductCard component with mini 3D preview and hover effects
+  - Mini ProductViewer with autoRotate enabled, zoom/pan disabled
+  - Hover overlay with "View Details" text
+  - Category badge with primary color styling
+  - Product name with group-hover color transition
+  - Description with line-clamp-2 for truncation
+  - Price display with two decimal places
+  - View button with hover/tap animations
+  - Lift animation on card hover (y: -8px)
+  - Decorative gradient border on hover
+  - Dark mode support with dark: classes
+- Created Products page with responsive grid layout
+  - Page header with title and description
+  - Responsive grid: 1 column (mobile), 2 columns (tablet), 3 columns (desktop)
+  - 9 sample products with categories (Audio, Wearables, Gaming, Accessories)
+  - Staggered animations using Framer Motion staggerContainer
+  - Empty state handling for no products
+  - Dark mode background (bg-gray-50 dark:bg-black)
+  - Max-width container (max-w-7xl) with responsive padding
+- Wrote 40 comprehensive tests (21 for ProductCard, 19 for ProductsPage)
+  - ProductCard: rendering, hover effects, click handlers, 3D viewer, styling, responsive
+  - ProductsPage: layout, header, grid responsiveness, product display, empty state
+  - All tests mock ProductViewer and Framer Motion appropriately
+- All 331 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/components/ProductCard.tsx` - Product card with 3D preview and hover effects
+  - `src/app/products/page.tsx` - Products page with responsive grid
+  - `__tests__/ProductCard.test.tsx` - 21 tests for ProductCard
+  - `__tests__/ProductsPage.test.tsx` - 19 tests for ProductsPage
+- **Learnings:**
+  - Layout component is default export, import as `import Layout from "@/components/Layout"`
+  - ProductCard uses group hover classes for parent-child hover interactions
+  - Mini 3D viewer works well with autoRotate enabled and zoom/pan disabled
+  - Responsive grid uses grid-cols-1 md:grid-cols-2 lg:grid-cols-3 pattern
+  - line-clamp-2 utility truncates long descriptions elegantly
+  - Price formatting with toFixed(2) ensures consistent decimal places
+  - Framer Motion whileHover lifts entire card for visual feedback
+  - StaggerContainer animates product cards sequentially on page load
 
 ## 2026-03-10 12:06 - US-011: Create 3D Product model viewer component
 - Created ProductViewer component with full 3D interactivity
