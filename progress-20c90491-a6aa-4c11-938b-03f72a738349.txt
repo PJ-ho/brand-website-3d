@@ -39,8 +39,59 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **Features Section:** Grid layout with scroll-triggered animations using GSAP ScrollTrigger
 - **CTA Section:** Centered content with Framer Motion micro-interactions and animated buttons
 - **Section Testing:** Use document.querySelector for sections without accessible names (no "region" role)
+- **3D Product Viewer:** Interactive model viewer with OrbitControls, loading states, and error boundaries
+- **OrbitControls Pattern:** Auto-rotation, zoom/pan controls with min/max distance and angle constraints
+- **Error Boundary:** react-error-boundary package for catching 3D rendering errors
+- **Loading States:** Dual-ring spinner animation with brand colors (primary/secondary)
 
 ---
+
+## 2026-03-10 12:06 - US-011: Create 3D Product model viewer component
+- Created ProductViewer component with full 3D interactivity
+  - R3F Canvas with custom camera settings (position [5, 3, 5], FOV 50)
+  - OrbitControls for rotation, zoom, pan interactions
+  - Auto-rotation feature (configurable, default enabled)
+  - Min/max distance constraints (3-10 units)
+  - Min/max polar angle constraints (prevents extreme angles)
+  - Environment preset for realistic reflections
+  - Contact shadows for grounding effect
+  - Professional lighting setup (ambient + directional + point lights)
+- Implemented loading state with animated spinner
+  - Dual-ring spinner with brand colors (primary/secondary)
+  - Reverse rotation on inner ring for visual interest
+  - Gradient background (from-gray-900 to-gray-800)
+  - SSR-safe mounting with useEffect pattern
+- Added comprehensive error handling
+  - ErrorBoundary wrapper using react-error-boundary package
+  - Custom error fallback with icon and message
+  - Proper TypeScript types for FallbackProps
+- Wrote 30 comprehensive tests for ProductViewer
+  - Rendering tests (canvas, controls, environment, shadows)
+  - Loading state tests (custom loading, default spinner)
+  - Error handling tests (error boundary, custom error)
+  - Control configuration tests (autoRotate, enableZoom, enablePan)
+  - Model loading tests (with/without modelUrl)
+  - Styling tests (gradients, brand colors)
+  - Props validation tests (all optional props, minimal props)
+  - Canvas configuration tests (structure, scene content)
+  - Component integration tests (Three.js fiber, drei helpers)
+- All 291 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/components/ProductViewer.tsx` - Main ProductViewer component with OrbitControls
+  - `__tests__/ProductViewer.test.tsx` - 30 tests for ProductViewer
+  - `package.json` - Added react-error-boundary dependency
+  - `package-lock.json` - Updated with react-error-boundary
+- **Learnings:**
+  - OrbitControls from @react-three/drei provides full camera interaction
+  - Contact shadows (drei) add realism without performance cost
+  - Environment preset="studio" provides realistic lighting/reflections
+  - ErrorBoundary FallbackProps type expects error as unknown, not Error
+  - Dual-ring spinner creates visual interest with reverse rotation
+  - SSR-safe mounting pattern: useState + useEffect to prevent hydration issues
+  - OrbitControls constraints improve UX (min/max distance, polar angles)
+  - Point lights with brand colors add visual depth to 3D scenes
 
 ## 2026-03-10 11:04 - US-010: Build complete Homepage with all sections
 - Created Features section with scroll-triggered reveal animations
