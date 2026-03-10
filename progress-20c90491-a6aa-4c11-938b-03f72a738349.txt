@@ -21,6 +21,107 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **Context Pattern:** React contexts in `src/contexts/` directory with "use client" directive
 - **Theme Storage:** localStorage key `brand-website-theme` for persistence
 - **Test Setup:** matchMedia mock required in vitest.setup.ts for components using media queries
+- **3D Setup:** Three.js + React Three Fiber for 3D rendering, @react-three/drei for helpers
+- **Canvas Pattern:** ThreeCanvas wrapper component with SSR safety via Suspense and "use client" directive
+- **ResizeObserver Mock:** Required in vitest.setup.ts for testing React Three Fiber components
+- **3D Hooks:** Custom hooks in `src/hooks/` directory with TypeScript types and full test coverage
+- **3D Hook Pattern:** useFrame callback stored in global for testing, useThree mocked with gl properties
+- **Performance Monitoring:** Adaptive quality based on FPS with three quality levels (low/medium/high)
+- **GSAP ScrollTrigger:** GSAP with ScrollTrigger plugin for scroll-based animations
+- **Scroll Animation Pattern:** useScrollAnimation hook with SSR safety, cleanup on unmount, and utility config creators
+
+---
+
+## 2026-03-09 21:37 - US-007: Set up GSAP scroll animation infrastructure
+- Installed gsap package
+- Created useScrollAnimation hook with ScrollTrigger plugin integration
+- Hook registers ScrollTrigger plugin on client-side only (SSR-safe)
+- Provides createAnimation() method for creating scroll-based animations
+- Supports custom animation properties and ScrollTrigger configuration
+- Includes animation control methods: kill(), pause(), resume(), refresh()
+- Implements cleanup on component unmount (all animations killed automatically)
+- Provides refreshAll() and killAll() utility methods
+- Includes containerRef for attaching to scroll containers
+- Created utility functions: createFadeInConfig(), createParallaxConfig(), createPinConfig()
+- All hooks fully typed with TypeScript interfaces
+- Wrote 17 tests for scroll animation infrastructure
+- All 118 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `package.json` - Added gsap dependency
+  - `package-lock.json` - Updated with gsap
+  - `src/hooks/useScrollAnimation.ts` - Scroll animation hook with ScrollTrigger
+  - `src/hooks/index.ts` - Added useScrollAnimation exports
+  - `__tests__/useScrollAnimation.test.tsx` - 17 tests for scroll animations
+- **Learnings:**
+  - GSAP ScrollTrigger must be registered via gsap.registerPlugin() before use
+  - ScrollTrigger only works in browser, use typeof window !== "undefined" for SSR safety
+  - Mock gsap and ScrollTrigger separately in tests with vi.mock()
+  - Animation cleanup is critical to prevent memory leaks - use useEffect cleanup
+  - Utility config creators (fadeIn, parallax, pin) simplify common scroll animation patterns
+  - Return dummy objects from createAnimation during SSR to avoid null reference errors
+
+## 2026-03-09 21:02 - US-006: Create 3D utility hooks and helpers
+- Created useModelLoader hook for loading GLTF models with caching and error handling
+- Created useAnimation3D hook for managing 3D animations with play/pause/stop controls
+- Created PerformanceMonitor component for adaptive quality based on FPS
+- All hooks and components are fully typed with TypeScript
+- Implemented caching mechanism in useModelLoader to prevent re-fetching models
+- Added static methods to useModelLoader: preload() and clearCache()
+- Animation hook supports crossfading between animations with configurable duration
+- PerformanceMonitor provides context for child components to access quality settings
+- Three quality presets: low (DPR 1, no antialias), medium (DPR 1.5, antialias), high (DPR 2, antialias, post-processing)
+- Adaptive quality automatically adjusts based on FPS monitoring (target 60fps)
+- Wrote 44 tests for 3D utilities (11 for useModelLoader, 19 for useAnimation3D, 14 for PerformanceMonitor)
+- All 101 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/hooks/useModelLoader.ts` - GLTF model loader with caching
+  - `src/hooks/useAnimation3D.ts` - Animation management hook
+  - `src/hooks/index.ts` - Hook exports with TypeScript types
+  - `src/components/PerformanceMonitor.tsx` - Adaptive quality component
+  - `__tests__/useModelLoader.test.tsx` - 11 tests for model loader
+  - `__tests__/useAnimation3D.test.tsx` - 19 tests for animation hook
+  - `__tests__/PerformanceMonitor.test.tsx` - 14 tests for performance monitor
+- **Learnings:**
+  - Mock @react-three/drei's useGLTF with static methods (clear, preload) for testing
+  - AnimationMixer needs to be tracked in both ref and state for immediate access in tests
+  - useFrame callbacks can be stored in global variable for manual triggering in tests
+  - PerformanceMonitor uses useFrame to track FPS and adjust quality every second
+  - Quality settings applied to WebGL renderer via gl.setPixelRatio() and shadowMap.enabled
+  - Animation crossfade requires both actions to be playing before crossFadeFrom()
+  - Hook testing pattern: wait for useEffect with act() + setTimeout(0)
+  - useModelLoader wraps @react-three/drei's useGLTF with additional caching and callbacks
+
+## 2026-03-09 18:10 - US-005: Install and configure Three.js and React Three Fiber
+- Installed three, @react-three/fiber, @react-three/drei, and @types/three
+- Created ThreeCanvas wrapper component with default settings (camera, DPR, antialias, alpha)
+- Created TestScene component with rotating cube for testing 3D setup
+- Created SceneLights component with ambient and directional lights
+- Set up SSR-safe rendering with Suspense and "use client" directive
+- Added ResizeObserver mock to vitest.setup.ts for testing React Three Fiber
+- Updated setup test to check for `.dark` class instead of prefers-color-scheme (theme change from US-004)
+- Wrote 8 tests for 3D setup (ThreeCanvas, TestScene, SceneLights, integration)
+- All 57 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `package.json` - Added three, @react-three/fiber, @react-three/drei, @types/three
+  - `package-lock.json` - Updated with new dependencies
+  - `src/components/ThreeCanvas.tsx` - Canvas wrapper with default settings
+  - `src/components/TestScene.tsx` - Test scene with rotating cube
+  - `src/components/SceneLights.tsx` - Basic lighting setup
+  - `__tests__/ThreeCanvas.test.tsx` - 8 tests for 3D setup
+  - `vitest.setup.ts` - Added ResizeObserver mock
+  - `__tests__/setup.test.tsx` - Updated dark theme check
+- **Learnings:**
+  - React Three Fiber requires ResizeObserver polyfill in test environment
+  - ThreeCanvas uses "use client" directive for SSR compatibility
+  - Suspense fallback set to null for seamless loading
+  - Canvas wrapper includes default camera position and DPR settings
+  - WebGL context mocking not needed if ResizeObserver is properly mocked
 
 ## 2026-03-09 17:32 - US-004: Implement dark/light theme toggle with CSS variables
 - Created ThemeProvider context using React context API with "use client" directive
