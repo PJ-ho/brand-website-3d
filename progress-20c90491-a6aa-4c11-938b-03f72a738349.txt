@@ -18,6 +18,7 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Tests verify component structure, props, and behavior
   - Mock Framer Motion with spread operator to preserve props: `{...props}`
   - Mock motion components as regular DOM elements, strip motion props
+  - Mock Loading component with data-testid attributes for testing
 
 - **Animations**:
   - Framer Motion for micro-interactions (variants in `src/lib/animations.ts`)
@@ -68,6 +69,132 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Focus states: focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
   - Spring transitions for smooth animations (stiffness: 400, damping: 17)
   - Disable animations when disabled/loading (conditional whileHover/whileTap)
+
+- **Loading State Pattern**:
+  - Use Loading component for async operations
+  - Multiple variants: Loading (main), LoadingSpinner (inline), LoadingDots, LoadingBar
+  - Sizes: sm, md, lg, xl for different contexts
+  - Color variants: primary, secondary, white
+  - fullScreen for full-page loading, fullContainer for component loading
+  - SuspenseFallback for React Suspense boundaries
+  - Specialized variants: Suspense3DFallback (3D content), PageSuspenseFallback (pages), ComponentSuspenseFallback (components)
+
+- **Error Handling Pattern**:
+  - Use ErrorBoundary component to catch React errors
+  - Custom error messages with user-friendly text
+  - Retry button with customizable text
+  - Error callbacks for logging/monitoring
+  - variant="3d" for 3D/WebGL errors with specialized UI
+  - ErrorFallback component for custom error displays
+  - Error boundaries can be nested for granular error handling
+
+---
+
+## 2026-03-10 19:27 - US-018: Add loading states and error boundaries
+
+### What was implemented
+- Created Loading component with animated spinner
+  - Multiple sizes (sm, md, lg, xl) for different contexts
+  - Color variants (primary, secondary, white)
+  - Loading text support with customizable message
+  - Full screen mode for page-level loading
+  - Full container mode for component-level loading
+  - Additional variants: LoadingSpinner, LoadingDots, LoadingBar
+- Created ErrorBoundary component for error handling
+  - Custom error fallback with user-friendly messages
+  - Retry button with customizable text
+  - 3D variant for WebGL/3D canvas errors
+  - Error callback support for logging/monitoring
+  - Custom fallback component support
+  - Nested error boundary support
+- Created SuspenseFallback component for async loading
+  - Default fallback for React Suspense boundaries
+  - Specialized variants: Suspense3DFallback, PageSuspenseFallback, ComponentSuspenseFallback
+  - Gradient background support
+  - Custom children support for custom loading UI
+- Updated ProductViewer to use new components
+  - Uses ErrorBoundary with variant="3d" for WebGL errors
+  - Uses Suspense3DFallback for 3D content loading
+  - Improved error messaging for WebGL failures
+
+### Files changed
+- `src/components/Loading.tsx` - Loading component with variants (220 lines)
+- `src/components/ErrorBoundary.tsx` - Error boundary wrapper (240 lines)
+- `src/components/SuspenseFallback.tsx` - Suspense fallback variants (140 lines)
+- `src/components/ProductViewer.tsx` - Updated to use new components
+- `__tests__/Loading.test.tsx` - Comprehensive tests (31 tests)
+- `__tests__/ErrorBoundary.test.tsx` - Comprehensive tests (31 tests)
+- `__tests__/SuspenseFallback.test.tsx` - Comprehensive tests (42 tests)
+
+### Key Features
+1. **Loading Component**:
+   - Dual-ring spinner with reverse rotation for visual interest
+   - Size configurations: sm (8px), md (12px), lg (16px), xl (24px)
+   - Color variants with brand colors
+   - Framer Motion entrance animations
+   - SSR-safe with client-side mounting
+   - Optional loading text with fade-in animation
+
+2. **Loading Variants**:
+   - LoadingSpinner: Inline spinner without container
+   - LoadingDots: Animated bouncing dots (3 dots with stagger)
+   - LoadingBar: Linear progress bar with sweep animation
+   - Each variant supports sizes and color variants
+
+3. **ErrorBoundary Component**:
+   - Class component with getDerivedStateFromError
+   - componentDidCatch for error logging
+   - Retry functionality with state reset
+   - onRetry callback for custom retry logic
+   - onError callback for error reporting
+   - variant prop for specialized fallbacks
+   - Custom fallback component support
+
+4. **Error Fallbacks**:
+   - ErrorFallback: Default user-friendly error display
+   - Error3DFallback: Specialized for 3D/WebGL errors
+   - Animated error icon with shake effect
+   - User-friendly error messages
+   - Retry button with hover/tap animations
+   - Dark mode support
+
+5. **Suspense Fallbacks**:
+   - SuspenseFallback: General-purpose suspense fallback
+   - Suspense3DFallback: 3D content loading with gradient
+   - PageSuspenseFallback: Full-page loading with xl spinner
+   - ComponentSuspenseFallback: Component loading with fixed height
+   - Custom children support for custom loading UI
+   - Gradient background option
+
+6. **Testing**:
+   - 104 comprehensive tests (31 + 31 + 42)
+   - Loading tests: rendering, sizes, variants, layout, dark mode, accessibility
+   - ErrorBoundary tests: normal rendering, error handling, retry, callbacks, variants
+   - SuspenseFallback tests: rendering, background, layout, children, integration
+   - All 691 tests passing
+   - Mock Framer Motion components as regular DOM elements
+   - Mock Loading component with data-testid for easier testing
+
+### Acceptance Criteria Met
+✅ Loading component displays during async operations
+✅ ErrorBoundary catches and displays 3D rendering errors
+✅ Suspense fallback shows during component loading
+✅ Error messages are user-friendly
+✅ Tests for loading and error states pass (104/104)
+✅ Typecheck passes (verified via `npm run build`)
+
+### Learnings
+- Loading states need multiple variants for different contexts (inline, full-screen, component-level)
+- Error boundaries are class components in React (cannot use hooks)
+- getDerivedStateFromError for updating state, componentDidCatch for side effects
+- Error boundary retry resets internal state but doesn't remount children
+- Testing error boundaries requires suppressing console.error
+- Mock complex components with data-testid for easier test assertions
+- Suspense boundaries can be nested for granular loading states
+- 3D content needs specialized error messaging (WebGL support, browser compatibility)
+- Framer Motion animations enhance loading states (fade-in, scale)
+- Dark mode support essential for loading/error states
+- User-friendly error messages should avoid technical jargon
 
 ---
 
