@@ -17,10 +17,12 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - All tests use mocks for Framer Motion and GSAP
   - Tests verify component structure, props, and behavior
   - Mock Framer Motion with spread operator to preserve props: `{...props}`
+  - Mock motion components as regular DOM elements, strip motion props
 
 - **Animations**:
   - Framer Motion for micro-interactions (variants in `src/lib/animations.ts`)
   - GSAP ScrollTrigger for scroll-based animations (via `useScrollAnimation` hook)
+  - Framer Motion AnimatePresence for page transitions
   - Components combine both for rich interactions
 
 - **Component Pattern**:
@@ -36,10 +38,20 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Cleanup animations on unmount (handled by hook)
   - SSR-safe with `typeof window !== "undefined"` checks
 
+- **Page Transition Pattern**:
+  - Root layout uses providers.tsx wrapper with ThemeProvider and AnimatePresence
+  - Each page wrapped with PageTransition component for enter/exit animations
+  - PageTransition uses Framer Motion variants (initial, enter, exit)
+  - Smooth scroll behavior on HTML element (scroll-behavior: smooth)
+  - useSmoothScroll hook handles anchor link navigation
+  - useScrollToTopOnRouteChange hook scrolls to top on route change
+  - Layout component provided by providers wrapper, not individual pages
+
 - **Page Pattern**: 
-  - Layout wrapper → main element → page content
+  - Providers wrapper (ThemeProvider + AnimatePresence) → Layout → PageTransition → page content
   - Pages use "use client" directive when using client-side features
   - Responsive grid layouts: grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4
+  - Pages no longer include Layout component directly (provided by providers)
 
 - **Form Pattern**:
   - Controlled components with useState for form data
@@ -56,6 +68,102 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
   - Focus states: focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2
   - Spring transitions for smooth animations (stiffness: 400, damping: 17)
   - Disable animations when disabled/loading (conditional whileHover/whileTap)
+
+---
+
+## 2026-03-10 18:27 - US-017: Implement smooth scroll and page transitions
+
+### What was implemented
+- Created useSmoothScroll hook for smooth anchor link navigation
+- Created useScrollToTopOnRouteChange hook for scroll management
+- Created PageTransition component with Framer Motion animations
+- Created providers.tsx wrapper with ThemeProvider and AnimatePresence
+- Updated root layout to use providers wrapper
+- Updated all pages to use PageTransition component
+- Added smooth scroll behavior to HTML element in globals.css
+- Updated existing page tests to work with new structure
+
+### Files changed
+- `src/hooks/useSmoothScroll.ts` - Smooth scroll hooks (81 lines)
+- `src/components/PageTransition.tsx` - Page transition wrapper (107 lines)
+- `src/components/TransitionLayout.tsx` - Transition layout helper (43 lines)
+- `src/app/providers.tsx` - Providers wrapper with AnimatePresence (57 lines)
+- `src/app/layout.tsx` - Updated root layout to use providers
+- `src/app/globals.css` - Added smooth scroll behavior
+- `src/app/page.tsx` - Homepage with PageTransition
+- `src/app/products/page.tsx` - Products page with PageTransition
+- `src/app/about/page.tsx` - About page with PageTransition
+- `src/app/contact/page.tsx` - Contact page with PageTransition
+- `src/hooks/index.ts` - Added smooth scroll exports
+- `__tests__/useSmoothScroll.test.tsx` - 12 tests for smooth scroll hooks
+- `__tests__/PageTransition.test.tsx` - 25 tests for PageTransition
+- `__tests__/Providers.test.tsx` - 16 tests for Providers wrapper
+- `__tests__/AboutPage.test.tsx` - Updated to use PageTransition mock
+- `__tests__/ProductsPage.test.tsx` - Updated to use PageTransition mock
+- `__tests__/ContactPage.test.tsx` - Updated to use PageTransition mock
+
+### Key Features
+1. **useSmoothScroll Hook**:
+   - Scrolls to elements with smooth behavior
+   - Custom offset support (default 80px for header)
+   - Handles URL hash on mount and pathname change
+   - Click event listener for anchor links (href^="#")
+   - Updates URL without triggering scroll (pushState)
+   - Prevents default on anchor link clicks
+   - Cleanup on unmount
+
+2. **useScrollToTopOnRouteChange Hook**:
+   - Scrolls to top on route change
+   - Respects URL hash (doesn't scroll if hash present)
+   - Simple and focused responsibility
+
+3. **PageTransition Component**:
+   - Uses Framer Motion for enter/exit animations
+   - Three variant types: page, slide, fade transitions
+   - Default variant: fade + y translation (opacity 0→1, y 20→0)
+   - Integrates smooth scroll hooks automatically
+   - Supports custom variants and className
+   - PageTransitionWrapper variant without scroll hooks
+
+4. **Providers Wrapper**:
+   - Combines ThemeProvider and AnimatePresence
+   - AnimatePresence mode="wait" for smooth transitions
+   - Skips initial animation on first mount
+   - Scrolls to top on exit complete
+   - Uses pathname as key for route tracking
+
+5. **Smooth Scroll CSS**:
+   - Added `scroll-behavior: smooth` to HTML element
+   - Works with CSS scroll-snap and anchor links
+   - Browser-native smooth scrolling
+
+6. **Testing**:
+   - 53 new tests (12 + 25 + 16)
+   - All 587 tests passing
+   - Mock PageTransition in page tests
+   - Mock Framer Motion AnimatePresence
+   - Test scroll behavior with vi.fn() mocks
+   - Test hash handling and route changes
+
+### Acceptance Criteria Met
+✅ Anchor links scroll smoothly to sections
+✅ Page transitions animate between routes
+✅ Transitions are performant (no jank)
+✅ Browser back/forward navigation works correctly
+✅ Tests for scroll and transitions pass (53 new tests)
+✅ Typecheck passes (verified via `npm run build`)
+
+### Learnings
+- AnimatePresence needs key prop based on pathname for route tracking
+- mode="wait" ensures exit animation completes before enter starts
+- Skip initial animation on first mount with `initial={!isFirstMount}` state
+- Smooth scroll CSS on HTML element works for anchor links
+- useSmoothScroll hook handles both hash URL and anchor clicks
+- Pages no longer include Layout directly - provided by providers wrapper
+- Page tests need to mock PageTransition instead of Layout
+- AnimatePresence onExitComplete callback for scroll to top
+- Transition variants: initial (exit state), enter (enter state), exit (exit state)
+- SSR-safe hooks check `typeof window !== "undefined"`
 
 ---
 

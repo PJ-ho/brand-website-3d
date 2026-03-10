@@ -3,40 +3,8 @@
 import { Suspense, useState, useEffect } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Environment, ContactShadows } from "@react-three/drei";
-import { ErrorBoundary, FallbackProps } from "react-error-boundary";
-
-/**
- * Loading spinner component
- */
-function LoadingSpinner() {
-  return (
-    <div className="flex items-center justify-center w-full h-full bg-gradient-to-br from-gray-900 to-gray-800">
-      <div className="relative">
-        <div className="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-8 h-8 border-4 border-secondary/20 border-t-secondary rounded-full animate-spin" style={{ animationDirection: "reverse", animationDuration: "0.75s" }} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Error fallback component
- */
-function ErrorFallback({ error }: FallbackProps) {
-  const errorMessage = error instanceof Error ? error.message : String(error);
-  
-  return (
-    <div className="flex flex-col items-center justify-center w-full h-full bg-gradient-to-br from-gray-900 to-gray-800 text-white p-8">
-      <svg className="w-16 h-16 text-red-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-      </svg>
-      <h3 className="text-xl font-bold mb-2">Failed to load 3D model</h3>
-      <p className="text-gray-400 text-center">{errorMessage}</p>
-    </div>
-  );
-}
+import { ErrorBoundary } from "./ErrorBoundary";
+import { Suspense3DFallback } from "./SuspenseFallback";
 
 /**
  * Scene content component with model and controls
@@ -156,12 +124,12 @@ export function ProductViewer({
   }, []);
   
   if (!mounted) {
-    return <>{loadingComponent || <LoadingSpinner />}</>;
+    return <>{loadingComponent || <Suspense3DFallback />}</>;
   }
   
   return (
     <div className={`w-full h-full min-h-[400px] ${className}`}>
-      <ErrorBoundary FallbackComponent={ErrorFallback}>
+      <ErrorBoundary variant="3d" showRetry>
         <Canvas
           camera={{ position: [5, 3, 5], fov: 50 }}
           dpr={[1, 2]}
@@ -169,7 +137,7 @@ export function ProductViewer({
           shadows
           style={{ background: "linear-gradient(to bottom right, #1a1a2e, #16213e)" }}
         >
-          <Suspense fallback={null}>
+          <Suspense fallback={<Suspense3DFallback />}>
             <SceneContent
               modelUrl={modelUrl}
               autoRotate={autoRotate}
