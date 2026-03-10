@@ -35,8 +35,60 @@ Started: 2026-03-09 10:42 (Asia/Shanghai)
 - **Hero Pattern:** Full-viewport sections with 3D background, gradient overlays, and staggered content animations
 - **Particle System:** Float32Array for particle positions with useMemo, useFrame for rotation animation
 - **3D Performance:** Additive blending for particle effects, frustumCulled=false for particle systems
+- **Homepage Pattern:** Multiple sections (Hero, Features, CTA) in main element with black background
+- **Features Section:** Grid layout with scroll-triggered animations using GSAP ScrollTrigger
+- **CTA Section:** Centered content with Framer Motion micro-interactions and animated buttons
+- **Section Testing:** Use document.querySelector for sections without accessible names (no "region" role)
 
 ---
+
+## 2026-03-10 11:04 - US-010: Build complete Homepage with all sections
+- Created Features section with scroll-triggered reveal animations
+  - 6 feature cards with icons, titles, and descriptions
+  - GSAP ScrollTrigger for smooth entrance animations (title, subtitle, cards)
+  - Hover effects with animated indicator bars (width 0 to full)
+  - Responsive grid layout (1 column mobile, 2 columns tablet, 3 columns desktop)
+  - Background gradient orbs for visual depth (primary/10, secondary/10)
+  - Icon scale animation on hover (group-hover:scale-110)
+- Created CTA section with engaging micro-interactions
+  - Primary button with shine effect (animated gradient sweep)
+  - Hover animations (scale 1.05, y -2px)
+  - Secondary button with border styling and hover effects
+  - Trust indicators with animated checkmarks (scale pulse)
+  - Floating particle animations (5 particles, infinite loop)
+  - Background gradient orbs with whileInView animations
+  - Responsive button layout (stack on mobile, side-by-side on desktop)
+- Updated homepage to integrate all sections
+  - Hero section (from US-009) - immersive 3D background
+  - Features section (new) - scroll-triggered reveal
+  - CTA section (new) - animated call-to-action
+  - Proper spacing and visual flow between sections
+  - Black background for consistent dark theme
+- Wrote 71 comprehensive tests
+  - Features: 27 tests (rendering, styling, animations, responsiveness, accessibility)
+  - CTA: 32 tests (rendering, styling, interactions, accessibility, layout)
+  - Homepage: 12 tests (section integration, structure, content display)
+  - All tests mock components appropriately for isolated testing
+- All 261 tests passing
+- Typecheck passes
+- Build passes
+- **Files changed:**
+  - `src/components/Features.tsx` - Features section with scroll animations
+  - `src/components/CTA.tsx` - CTA section with micro-interactions
+  - `src/app/page.tsx` - Updated homepage with all sections
+  - `__tests__/Features.test.tsx` - 27 tests for Features
+  - `__tests__/CTA.test.tsx` - 32 tests for CTA
+  - `__tests__/Homepage.test.tsx` - 12 tests for Homepage
+- **Learnings:**
+  - GSAP ScrollTrigger animations require initial opacity:0 on elements for reveal effect
+  - Section elements without accessible names don't have "region" role - use document.querySelector in tests
+  - Framer Motion whileInView enables viewport-triggered animations
+  - Group hover classes (group-hover:*) enable parent-child hover interactions
+  - Animated gradient orbs (blur-3xl) add depth without performance cost
+  - Shine effect on buttons uses absolute positioned gradient with x animation
+  - Trust indicator checkmarks can use continuous scale pulse animation
+  - Floating particles use initial y:100 with whileInView y:-100 for upward movement
+  - Responsive button containers use flex-col on mobile, flex-row on larger screens
 
 ## 2026-03-10 10:02 - US-009: Build Hero section with 3D background
 - Created Hero component with full-viewport height and immersive 3D background
